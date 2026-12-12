@@ -128,7 +128,8 @@ h1, h2, h3, h4 {
   white-space: nowrap;
   transition: color .18s ease, background .18s ease, transform .18s ease;
 }
-.nav-artisan-inner a:hover { color: var(--bois-clair); background: rgba(255,255,255,.06); }
+.nav-artisan-inner a:hover,
+.nav-artisan-inner a[aria-current="page"] { color: var(--bois-clair); background: rgba(255,255,255,.06); }
 .nav-artisan-inner a.nav-cta { margin-left: 5px; background: var(--bois); color: #fff; }
 .nav-artisan-inner a.nav-cta:hover { background: var(--bois-clair); color: var(--encre); }
 
@@ -235,7 +236,7 @@ section:last-child { margin-bottom: 0; }
 .chronique-ouvrage { padding-top: 22px; border-top: 1px solid var(--bordure); }
 .ouvrage-chapitre { max-width: 78ch; margin: 0 auto 28px; }
 .ouvrage-chapitre:last-child { margin-bottom: 0; }
-.ouvrage-chapitre h2, .savoir-faire h2, .espace-bas h2 {
+.ouvrage-chapitre h2, .savoir-faire h2, .espace-bas h2, section > .wrap > h2 {
   margin: 0 0 13px;
   padding-left: 13px;
   border-left: 3px solid var(--bois);
@@ -294,9 +295,32 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 }
 .carte-metier:hover .carte-metier-photo, .chantier:hover .chantier-photo { transform: scale(1.035); }
 .carte-metier-corps, .chantier-corps { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 17px; }
-.carte-metier-corps h3, .chantier-corps h3 { margin: 3px 0 8px; color: #fff; font-size: 1.42rem; }
+.carte-metier-corps h3, .chantier-corps h3 { margin: 8px 0 8px; color: #fff; font-size: 1.42rem; }
 .carte-metier-corps p, .chantier-corps p { margin: 0; color: var(--texte-doux); font-size: .85rem; line-height: 1.6; }
 .carte-metier-corps .ouvrage-action { margin-top: auto; padding-top: 16px; }
+
+.liste-prestations {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.liste-prestations li {
+  position: relative;
+  padding-left: 15px;
+  margin-bottom: 6px;
+  color: var(--texte-doux);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.liste-prestations li:last-child { margin-bottom: 0; }
+.liste-prestations li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--bois-clair);
+  font-weight: 700;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -541,7 +565,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   .hero-legende { font-size: .7rem; }
   .chronique-ouvrage { padding-top: 17px; }
   .ouvrage-chapitre { margin-bottom: 22px; }
-  .ouvrage-chapitre h2, .savoir-faire h2, .espace-bas h2 { margin-bottom: 10px; padding-left: 10px; font-size: 1.55rem; }
+  .ouvrage-chapitre h2, .savoir-faire h2, .espace-bas h2, section > .wrap > h2 { margin-bottom: 10px; padding-left: 10px; font-size: 1.55rem; }
   .ouvrage-chapitre h3 { font-size: 1.28rem; }
   .ouvrage-chapitre p { font-size: .88rem; }
   .lettrine:first-letter { font-size: 2.8rem; }
@@ -553,7 +577,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   .carte-metier-photo, .chantier-photo { aspect-ratio: 16 / 9; }
   .carte-metier-corps, .chantier-corps { padding: 13px 14px 15px; }
   .carte-metier-corps h3, .chantier-corps h3 { font-size: 1.3rem; }
-  .carte-metier-corps p, .chantier-corps p { font-size: .82rem; }
+  .carte-metier-corps p, .chantier-corps p, .liste-prestations li { font-size: .82rem; }
   .essence-ligne {
     grid-template-columns: 1fr;
     gap: 12px;
