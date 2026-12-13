@@ -10,6 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="modele-artisan.css">
 </head>
+<!-- Bouton retour en haut -->
+  <button type="button" class="btn-haut-page" id="btn-haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut">
+    ↑
+  </button>
+
+  <script>
+    (function () {
+      const btnHaut = document.getElementById('btn-haut-page');
+      if (!btnHaut) return;
+
+      function basculerBoutonHaut() {
+        if (window.scrollY > 350) {
+          btnHaut.classList.add('is-visible');
+        } else {
+          btnHaut.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', basculerBoutonHaut, { passive: true });
+      basculerBoutonHaut();
+
+      btnHaut.addEventListener('click', function () {
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: reduit ? 'auto' : 'smooth'
+        });
+      });
+    })();
+  </script>
 <body>
 
   <!-- En-tête commun -->
@@ -29,17 +59,17 @@
       </div>
     </div>
 
-    <nav class="nav-artisan" aria-label="Navigation principale">
-      <div class="wrap nav-artisan-inner">
-        <a href="index.html">Accueil</a>
-        <a href="atelier.html" aria-current="page">L'Atelier</a>
-        <a href="savoir-faire.html">Savoir-faire</a>
-        <a href="realisations.html">Chantiers &amp; créations</a>
-        <a href="estimation.html">Estimation</a>
-        <a href="#infos-atelier">Coordonnées</a>
-        <a class="nav-cta" href="devis.html">Demander un devis</a>
-      </div>
-    </nav>
+  <nav class="nav-artisan" aria-label="Navigation principale">
+  <div class="wrap nav-artisan-inner">
+    <a href="index.html">Accueil</a>
+    <a href="atelier.html">L'Atelier</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="realisations.html">Chantiers &amp; créations</a>
+    <a href="estimation.html">Estimation</a>
+    <a href="coordonnees.html">Coordonnées</a>
+    <a class="nav-cta" href="devis.html">Demander un devis</a>
+  </div>
+</nav>
   </header>
 
   <!-- Corps avec colonne latérale et contenu principal -->
@@ -100,7 +130,7 @@
               <span class="eyebrow">L'atelier • Vosges</span>
               <h1>Un atelier à taille humaine, tourné vers la matière.</h1>
               <p class="hero-chapo">
-                Installé au cœur des Vosges, l'Atelier Valmont conçoit et façonne des ouvrages en bois pensés pour durer. Chaque projet part d'une écoute attentive des lieux, du choix juste de la matière et d'une exécution soignée de l'établi jusqu'à la pose.
+                Installé au cœur des Vosges, l'Atelier Valmont conçoit et façonne des ouvrages en bois pensé pour durer. Chaque projet part d'une écoute attentive des lieux, du choix juste de la matière et d'une exécution soignée de l'établi jusqu'à la pose.
               </p>
               <div class="hero-valeurs">
                 <div class="valeur-item">
@@ -200,11 +230,6 @@
                 </p>
               </div>
             </article>
-          </div>
-
-          <div class="ouvrage-action">
-            <a class="btn-ouvrage" href="savoir-faire.html">Découvrir nos 4 savoir-faire</a>
-            <a class="btn-secondaire" href="realisations.html">Voir nos réalisations</a>
           </div>
         </div>
       </section>

@@ -10,6 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="modele-artisan.css">
 </head>
+<!-- Bouton retour en haut -->
+  <button type="button" class="btn-haut-page" id="btn-haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut">
+    ↑
+  </button>
+
+  <script>
+    (function () {
+      const btnHaut = document.getElementById('btn-haut-page');
+      if (!btnHaut) return;
+
+      function basculerBoutonHaut() {
+        if (window.scrollY > 350) {
+          btnHaut.classList.add('is-visible');
+        } else {
+          btnHaut.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', basculerBoutonHaut, { passive: true });
+      basculerBoutonHaut();
+
+      btnHaut.addEventListener('click', function () {
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: reduit ? 'auto' : 'smooth'
+        });
+      });
+    })();
+  </script>
 <body>
 
   <!-- En-tête commun -->
@@ -30,16 +60,16 @@
     </div>
 
     <nav class="nav-artisan" aria-label="Navigation principale">
-      <div class="wrap nav-artisan-inner">
-        <a href="index.html">Accueil</a>
-        <a href="index.html">L'atelier</a>
-        <a href="savoir-faire.html">Savoir-faire</a>
-        <a href="realisations.html" aria-current="page">Chantiers &amp; créations</a>
-        <a href="estimation.html">Estimation</a>
-        <a href="#infos-atelier">Coordonnées</a>
-        <a class="nav-cta" href="devis.html">Demander un devis</a>
-      </div>
-    </nav>
+  <div class="wrap nav-artisan-inner">
+    <a href="index.html">Accueil</a>
+    <a href="atelier.html">L'Atelier</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="realisations.html">Chantiers &amp; créations</a>
+    <a href="estimation.html">Estimation</a>
+    <a href="coordonnees.html">Coordonnées</a>
+    <a class="nav-cta" href="devis.html">Demander un devis</a>
+  </div>
+</nav>
   </header>
 
   <!-- Corps avec colonne latérale et contenu principal -->
@@ -210,9 +240,6 @@
                 <p>
                   Exploitation complète des rampants avec placards coulissants sur mesure, bureau intégré et habillage bois chaleureux.
                 </p>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="devis.html">Demander un projet similaire</a>
-                </div>
               </div>
             </article>
 
@@ -227,9 +254,6 @@
                 <p>
                   Façades toute hauteur, tiroirs à compartiments, penderies modulables et éclairage intégré dans les montants.
                 </p>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="devis.html">Demander un projet similaire</a>
-                </div>
               </div>
             </article>
 
@@ -244,9 +268,6 @@
                 <p>
                   Plan de travail ergonomique avec caisson à tiroirs assemblés à queue-d'aronde, passage de câbles discret et poignées en laiton brossé.
                 </p>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="devis.html">Demander un projet similaire</a>
-                </div>
               </div>
             </article>
 
@@ -261,9 +282,6 @@
                 <p>
                   Fabrication de blocs-portes à panneaux moulurés, chambranles ajustés aux murs anciens et quincaillerie patinée.
                 </p>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="devis.html">Demander un projet similaire</a>
-                </div>
               </div>
             </article>
 
@@ -278,9 +296,6 @@
                 <p>
                   Coordination complète d'une pièce de vie : meuble TV suspendu, habillage mural acoustique et table basse assortie.
                 </p>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="devis.html">Demander un projet similaire</a>
-                </div>
               </div>
             </article>
 
@@ -311,7 +326,7 @@
               <figcaption>3. Finitions</figcaption>
             </figure>
             <figure class="coulisse-vignette">
-              <img src="image/nego.jpg" alt="Livraison et validation avec le client">
+              <img src="image/pose-reception.jpg" alt="Pose et mise à niveau d'une bibliothèque en bois massif chez le client">
               <figcaption>4. Pose &amp; réception</figcaption>
             </figure>
           </div>
@@ -411,7 +426,7 @@
 
   <script>
     (function () {
-      // 1. Données des 3 fiches projets détaillées
+      // 1. Données des 3 fiches projets détaillées (photo unique issue de la carte de base)
       const FICHES_PROJETS = {
         table: {
           badge: "Ébénisterie & mobilier • Projet fictif de démonstration",
@@ -427,12 +442,7 @@
             "<strong>Fabrication :</strong> Pièce unique sur mesure",
             "<strong>Dimensions :</strong> L 240 × l 105 × H 76 cm"
           ],
-          photos: [
-            { src: "image/table.jpg", alt: "Table en chêne massif — Vue générale", legende: "Vue générale" },
-            { src: "image/debit.jpg", alt: "Table en chêne massif — Contrôle de l'épaisseur du plateau", legende: "Contrôle cotes" },
-            { src: "image/vernis.jpg", alt: "Table en chêne massif — Application de la finition", legende: "Gros plan finition" },
-            { src: "image/buffet.jpg", alt: "Table en chêne massif — Harmonie avec le mobilier", legende: "Dans l'espace" }
-          ]
+          photo: { src: "image/table.jpg", alt: "Table familiale en chêne massif huilé", legende: "Table familiale en chêne massif" }
         },
         bibliotheque: {
           badge: "Agencement intérieur • Projet fictif de démonstration",
@@ -448,12 +458,7 @@
             "<strong>Fabrication :</strong> Sur mesure à l'atelier",
             "<strong>Dimensions :</strong> L 340 × H 265 × P 38 cm"
           ],
-          photos: [
-            { src: "image/bibliotheque.jpg", alt: "Bibliothèque murale — Vue générale dans le séjour", legende: "Vue générale" },
-            { src: "image/assemblage.jpg", alt: "Bibliothèque murale — Détail des assemblages en atelier", legende: "Assemblages" },
-            { src: "image/poncage.jpg", alt: "Bibliothèque murale — Finition et ponçage du chêne", legende: "Gros plan finition" },
-            { src: "image/dressing.jpg", alt: "Bibliothèque murale — Intégration dans l'espace de vie", legende: "Environnement" }
-          ]
+          photo: { src: "image/bibliotheque.jpg", alt: "Bibliothèque murale toute hauteur en chêne naturel", legende: "Bibliothèque toute hauteur" }
         },
         escalier: {
           badge: "Escaliers & ouvrages techniques • Projet fictif de démonstration",
@@ -469,12 +474,7 @@
             "<strong>Fabrication :</strong> Conception &amp; pose à l'atelier",
             "<strong>Hauteur franchie :</strong> 285 cm (15 marches)"
           ],
-          photos: [
-            { src: "image/escalier2.jpg", alt: "Escalier bois et métal — Vue générale de la volée", legende: "Vue générale" },
-            { src: "image/escalier.jpg", alt: "Escalier bois et métal — Détail des marches et limons", legende: "Détail marches" },
-            { src: "image/plan.jpg", alt: "Escalier bois et métal — Tracé et étude sur plan", legende: "Tracé sur plan" },
-            { src: "image/comble.jpg", alt: "Escalier bois et métal — Arrivée et espace aménagé", legende: "Environnement" }
-          ]
+          photo: { src: "image/escalier2.jpg", alt: "Escalier quart-tournant bois massif et garde-corps", legende: "Escalier bois et métal" }
         }
       };
 
@@ -544,20 +544,18 @@
           return '<li>' + item + '</li>';
         }).join('');
 
-        modalGalerie.innerHTML = data.photos.map(function (photo) {
-          return (
-            '<figure class="mini-vue">' +
-              '<img class="img-zoomable" src="' + photo.src + '" alt="' + photo.alt + '">' +
-              '<figcaption>' + photo.legende + '</figcaption>' +
-            '</figure>'
-          );
-        }).join('');
+        modalGalerie.innerHTML =
+          '<figure class="mini-vue">' +
+            '<img class="img-zoomable" src="' + data.photo.src + '" alt="' + data.photo.alt + '">' +
+            '<figcaption>' + data.photo.legende + '</figcaption>' +
+          '</figure>';
 
-        modalGalerie.querySelectorAll('.img-zoomable').forEach(function (img) {
-          img.addEventListener('click', function () {
-            ouvrirLightbox(img.src, img.alt);
+        const imgZoom = modalGalerie.querySelector('.img-zoomable');
+        if (imgZoom) {
+          imgZoom.addEventListener('click', function () {
+            ouvrirLightbox(imgZoom.src, imgZoom.alt);
           });
-        });
+        }
 
         modalFiche.classList.add('is-open');
         modalFiche.setAttribute('aria-hidden', 'false');

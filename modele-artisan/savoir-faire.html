@@ -10,6 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="modele-artisan.css">
 </head>
+<!-- Bouton retour en haut -->
+  <button type="button" class="btn-haut-page" id="btn-haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut">
+    ↑
+  </button>
+
+  <script>
+    (function () {
+      const btnHaut = document.getElementById('btn-haut-page');
+      if (!btnHaut) return;
+
+      function basculerBoutonHaut() {
+        if (window.scrollY > 350) {
+          btnHaut.classList.add('is-visible');
+        } else {
+          btnHaut.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', basculerBoutonHaut, { passive: true });
+      basculerBoutonHaut();
+
+      btnHaut.addEventListener('click', function () {
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: reduit ? 'auto' : 'smooth'
+        });
+      });
+    })();
+  </script>
 <body>
 
   <!-- En-tête commun -->
@@ -29,17 +59,17 @@
       </div>
     </div>
 
-    <nav class="nav-artisan" aria-label="Navigation principale">
-      <div class="wrap nav-artisan-inner">
-        <a href="index.html">Accueil</a>
-        <a href="index.html">L'atelier</a>
-        <a href="savoir-faire.html" aria-current="page">Savoir-faire</a>
-        <a href="realisations.html">Chantiers &amp; créations</a>
-        <a href="estimation.html">Estimation</a>
-        <a href="#infos-atelier">Coordonnées</a>
-        <a class="nav-cta" href="devis.html">Demander un devis</a>
-      </div>
-    </nav>
+<nav class="nav-artisan" aria-label="Navigation principale">
+  <div class="wrap nav-artisan-inner">
+    <a href="index.html">Accueil</a>
+    <a href="atelier.html">L'Atelier</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="realisations.html">Chantiers &amp; créations</a>
+    <a href="estimation.html">Estimation</a>
+    <a href="coordonnees.html">Coordonnées</a>
+    <a class="nav-cta" href="devis.html">Demander un devis</a>
+  </div>
+</nav>
   </header>
 
   <!-- Corps avec colonne latérale et contenu principal -->
@@ -151,9 +181,6 @@
                   <li>Mains courantes et garde-corps</li>
                   <li>Habillages et finitions en bois</li>
                 </ul>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="realisations.html">Voir des exemples de réalisations</a>
-                </div>
               </div>
             </article>
 
@@ -172,9 +199,6 @@
                   <li>Aménagements sous combles</li>
                   <li>Bureaux et espaces professionnels</li>
                 </ul>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="realisations.html">Voir des exemples de réalisations</a>
-                </div>
               </div>
             </article>
 
@@ -193,9 +217,6 @@
                   <li>Mobilier entièrement personnalisé</li>
                   <li>Pièces uniques et créations originales</li>
                 </ul>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="realisations.html">Voir des exemples de réalisations</a>
-                </div>
               </div>
             </article>
 
@@ -214,9 +235,6 @@
                   <li>Restauration de boiseries</li>
                   <li>Réfection et adaptation de pièces existantes</li>
                 </ul>
-                <div class="ouvrage-action">
-                  <a class="btn-secondaire" href="realisations.html">Voir des exemples de réalisations</a>
-                </div>
               </div>
             </article>
           </div>

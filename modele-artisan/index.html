@@ -10,6 +10,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="modele-artisan.css">
 </head>
+
+<!-- Bouton retour en haut -->
+  <button type="button" class="btn-haut-page" id="btn-haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut">
+    ↑
+  </button>
+
+  <script>
+    (function () {
+      const btnHaut = document.getElementById('btn-haut-page');
+      if (!btnHaut) return;
+
+      function basculerBoutonHaut() {
+        if (window.scrollY > 350) {
+          btnHaut.classList.add('is-visible');
+        } else {
+          btnHaut.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', basculerBoutonHaut, { passive: true });
+      basculerBoutonHaut();
+
+      btnHaut.addEventListener('click', function () {
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: reduit ? 'auto' : 'smooth'
+        });
+      });
+    })();
+  </script>
+
 <body>
   <header class="banniere-artisan">
     <div class="bandeau-superieur">
@@ -27,41 +59,27 @@
       </div>
     </div>
 
-    <nav class="nav-artisan" aria-label="Navigation principale">
-      <div class="wrap nav-artisan-inner">
-        <a href="index.html">Accueil</a>
-        <a href="atelier.html">L'Atelier</a>
-        <a href="savoir-faire.html">Savoir-faire</a>
-        <a href="realisations.html">Chantiers &amp; créations</a>
-        <a href="estimation.html">Estimation</a>
-        <a href="#infos-atelier">Coordonnées</a>
-        <a href="devis.html" class="nav-cta">Demander un devis</a>
-      </div>
-    </nav>
+  <nav class="nav-artisan" aria-label="Navigation principale">
+  <div class="wrap nav-artisan-inner">
+    <a href="index.html">Accueil</a>
+    <a href="atelier.html">L'Atelier</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="realisations.html">Chantiers &amp; créations</a>
+    <a href="estimation.html">Estimation</a>
+    <a href="coordonnees.html">Coordonnées</a>
+    <a class="nav-cta" href="devis.html">Demander un devis</a>
+  </div>
+</nav>
   </header>
 
   <div class="corps-avec-menu">
-    <aside class="menu-gauche-sombre" aria-label="Menu latéral et coordonnées de l'atelier">
+    <aside class="menu-gauche-sombre" aria-label="Identité et coordonnées de l'atelier">
       <div class="menu-gauche-inner">
-        <div class="menu-gauche-entete">
-          <span class="menu-gauche-tag">Rubriques</span>
-          <p class="menu-gauche-titre">Atelier Valmont</p>
+        <div class="sidebar-logo-haut">
+          <a href="index.html" aria-label="Atelier Valmont — Accueil">
+            <img src="image/logo-gauche.jpg" alt="Logo Atelier Valmont" class="logo-sidebar-haut">
+          </a>
         </div>
-
-        <ul class="menu-gauche-liste">
-          <li>
-            <a href="realisations.html" class="menu-gauche-btn is-actif">
-              <span class="menu-gauche-label">Chantiers &amp; créations</span>
-              <span class="menu-gauche-desc">Réalisations &amp; ouvrages</span>
-            </a>
-          </li>
-          <li>
-            <a href="estimation.html" class="menu-gauche-btn">
-              <span class="menu-gauche-label">Simulateur d'estimation rapide</span>
-              <span class="menu-gauche-desc">Ouvrir la page estimation</span>
-            </a>
-          </li>
-        </ul>
 
         <div id="infos-atelier" class="bloc-infos-atelier" aria-label="Coordonnées et horaires de l'atelier">
           <p class="bloc-infos-titre">L'atelier</p>

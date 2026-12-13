@@ -1,6 +1,6 @@
 /* ==========================================================
    ATELIER VALMONT — DESIGN RESPONSIVE
-   Feuille commune aux pages index.html, atelier.html, savoir-faire.html, realisations.html et estimation.html
+   Feuille commune aux pages index.html, atelier.html, savoir-faire.html, realisations.html, estimation.html, devis.html et coordonnees.html
    Direction artistique : bois, papier sombre, vert sapin, laiton doré
    ========================================================== */
 
@@ -187,7 +187,41 @@ h1, h2, h3, h4 {
 .menu-gauche-btn:hover, .menu-gauche-btn.is-actif { background: rgba(215,164,94,.13); border-color: var(--bordure-doree); }
 .menu-gauche-label { display: block; color: var(--bois-clair); font: 700 .82rem/1.4 var(--sans); }
 .menu-gauche-desc { display: block; margin-top: 3px; color: var(--texte-muet); font-size: .77rem; line-height: 1.45; }
+
+/* Logo en haut de la colonne latérale */
+.sidebar-logo-haut {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--bordure);
+  text-align: center;
+}
+.sidebar-logo-haut a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: linear-gradient(180deg, #2b241e, #191512);
+  border: 1px solid var(--bordure-doree);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.sidebar-logo-haut a:hover {
+  transform: translateY(-1px);
+  border-color: var(--bois-clair);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+}
+.logo-sidebar-haut {
+  width: 142px;
+  height: 142px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid rgba(215, 164, 94, .22);
+}
+
 .bloc-infos-atelier { padding-top: 16px; border-top: 1px solid var(--bordure); }
+.sidebar-logo-haut + .bloc-infos-atelier { padding-top: 0; border-top: 0; }
 .bloc-infos-titre { margin: 0 0 12px; color: #fff; font-size: 1.35rem; }
 .info-ligne { margin-bottom: 12px; }
 .info-valeur { margin: 0; color: var(--texte-clair); font-size: .83rem; line-height: 1.55; overflow-wrap: anywhere; }
@@ -303,6 +337,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 }
 .carte-metier:hover .carte-metier-photo, .chantier:hover .chantier-photo { transform: scale(1.035); }
 .carte-metier-corps, .chantier-corps { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 17px; }
+.carte-metier-corps:first-child { padding-top: 20px; }
 .carte-metier-corps h3, .chantier-corps h3 { margin: 8px 0 8px; color: #fff; font-size: 1.42rem; }
 .carte-metier-corps p, .chantier-corps p { margin: 0; color: var(--texte-doux); font-size: .85rem; line-height: 1.6; }
 .carte-metier-corps .ouvrage-action,
@@ -515,7 +550,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 
 .fiche-galerie-mini {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin-top: 15px;
 }
@@ -526,7 +561,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 
 .img-zoomable {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 6px;
   border: 1px solid var(--bordure);
@@ -535,7 +570,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 }
 
 .img-zoomable:hover {
-  transform: scale(1.03);
+  transform: scale(1.02);
   border-color: var(--bois-clair);
 }
 
@@ -567,6 +602,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 25%;
   border-radius: 6px;
 }
 
@@ -799,6 +835,44 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
 .recapitulatif-boite .btn-ouvrage { background: var(--bois); }
 .recapitulatif-boite .btn-ouvrage:hover { background: var(--bois-clair); color: var(--encre); }
 
+/* Bouton remonter en haut */
+.btn-haut-page {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: linear-gradient(180deg, #2b241e, #191512);
+  color: var(--bois-clair);
+  border: 1px solid var(--bordure-doree);
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .42);
+  font: 700 1.1rem/1 var(--sans);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.btn-haut-page.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-haut-page:hover {
+  background: var(--bois-clair);
+  color: var(--encre);
+  border-color: var(--bois-clair);
+  transform: translateY(-2px);
+}
+
 /* Tablette */
 @media (max-width: 1050px) {
   .corps-avec-menu { grid-template-columns: 230px minmax(0,1fr); gap: 18px; }
@@ -809,6 +883,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   .coulisses-bandeau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-artisan-inner a { padding-inline: 10px; font-size: .78rem; }
 }
+
 @media (max-width: 820px) {
   html { scroll-padding-top: 20px; }
   .corps-avec-menu { display: flex; flex-direction: column; gap: 16px; padding-block: 18px 38px; }
@@ -852,6 +927,7 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   .menu-gauche-titre { margin-bottom: 10px; font-size: 1.35rem; }
   .menu-gauche-liste { grid-template-columns: 1fr; gap: 7px; margin-bottom: 13px; }
   .menu-gauche-btn { padding: 9px 11px; }
+  .logo-sidebar-haut { width: 112px; height: 112px; }
   .bloc-infos-atelier { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
   .info-intitule { font-size: .62rem; }
   .info-valeur { font-size: .76rem; }
@@ -923,6 +999,13 @@ section > .wrap > p { max-width: 68ch; margin: 0; color: var(--texte-doux); }
   .recapitulatif-pre { padding: 10px; font-size: .68rem; }
   .recapitulatif-boite > div { align-items: stretch !important; flex-direction: column; }
   .recapitulatif-boite .btn-ouvrage { width: 100%; }
+  .btn-haut-page {
+    right: 14px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
   .site-footer { padding: 18px 14px; font-size: .7rem; }
 }
 
